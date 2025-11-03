@@ -1,6 +1,8 @@
 package com.bookrent.bookrentsystem_1.service;
 
 
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -38,5 +40,14 @@ public class UserService implements UserDetailsService{
             return userEntityDto;
         }
         return null;
+    }
+
+    public boolean isUserExists(Long userId) {
+        // check user existed or not
+        Optional<UserEntity> user = this.userRepository.findById(userId);
+        if(user.isPresent()) {
+            return true;
+        }
+        return false;
     }
 }
